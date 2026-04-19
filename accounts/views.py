@@ -27,13 +27,13 @@ class RegisterView(APIView):
 
 class LoginView(APIView):
     permission_classes = [AllowAny]
-    
+
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
             email = serializer.validated_data['email']
             password = serializer.validated_data['password']
-            
+
             # Сначала ищем пользователя по email
             try:
                 user = User.objects.get(email=email)
@@ -42,23 +42,23 @@ class LoginView(APIView):
                     {'error': 'Неверный email или пароль'}, 
                     status=status.HTTP_401_UNAUTHORIZED
                 )
-            
+
             # Проверяем, активен ли пользователь (мягкое удаление)
             if not user.is_active:
                 return Response(
                     {'error': 'Аккаунт удалён'}, 
                     status=status.HTTP_403_FORBIDDEN
                 )
-            
+
             # Теперь проверяем пароль
             user = authenticate(request, username=email, password=password)
-            
+
             if user is None:
                 return Response(
                     {'error': 'Неверный email или пароль'}, 
                     status=status.HTTP_401_UNAUTHORIZED
                 )
-            
+
             login(request, user)
             return Response({
                 'message': 'Вход выполнен', 
@@ -66,7 +66,7 @@ class LoginView(APIView):
                 'first_name': user.first_name,
                 'last_name': user.last_name
             })
-        
+
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class LogoutView(APIView):

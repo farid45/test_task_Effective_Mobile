@@ -34,7 +34,7 @@ class Role(models.Model):
         return self.name
 
 class Permission(models.Model):
-    """Связка: Роль может Действие над Ресурсом."""
+    """Связка: Роль может совершать действия над Ресурсом."""
     role = models.ForeignKey(Role, on_delete=models.CASCADE)
     resource = models.ForeignKey(Resource, on_delete=models.CASCADE)
     action = models.ForeignKey(Action, on_delete=models.CASCADE)
