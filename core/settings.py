@@ -75,10 +75,7 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
-<<<<<<< HEAD
-        'rest_framework.permissions.AllowAny',  # По умолчанию открыто
-=======
-        'rest_framework.permissions.AllowAny',
->>>>>>> 1c6d6af (first commit)
-    ],
+
+        'rest_framework.permissions.AllowAny'
+        ],
 }

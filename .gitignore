@@ -17,5 +17,6 @@ dist/
 
 # Файлы *.py,cover не несут никакого смысла
 *.py,cover
-
-
+*.sqlite3
+cookies_admin.txt
+cookies_user.txt
