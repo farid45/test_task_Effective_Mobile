@@ -415,4 +415,5 @@ curl -X POST http://127.0.0.1:8000/api/logout/ \
 curl -X GET http://127.0.0.1:8000/api/profile/ \
   -b cookies_admin.txt
 ```
-#### Ожидаемый ответ: 401 Unauthorized
+#### Ожидаемый ответ:
+> {"detail":"Учетные данные не были предоставлены."}
