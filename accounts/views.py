@@ -8,7 +8,11 @@ from .models import User, Role
 from .serializers import RegisterSerializer, LoginSerializer, ProfileSerializer
 from .permissions import CustomPermission, check_permission
 
+<<<<<<< HEAD
 # ========== Аутентификация ==========
+=======
+# Аутентификация
+>>>>>>> 1c6d6af (first commit)
 
 class RegisterView(APIView):
     permission_classes = [AllowAny]

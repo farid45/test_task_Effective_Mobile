@@ -19,5 +19,9 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+<<<<<<< HEAD
     path('api/', include('accounts.urls')),  # Все наши эндпоинты под /api/
+=======
+    path('api/', include('accounts.urls')),
+>>>>>>> 1c6d6af (first commit)
 ]
